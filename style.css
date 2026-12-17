@@ -8,18 +8,18 @@
     --red: #e31b23;
     --red-dark: #b91017;
     --black: #070707;
-    --card: #141414;
+    --card: #151515;
     --card-hover: #1d1d1d;
     --white: #ffffff;
-    --gray: #a8a8a8;
-    --border: #292929;
+    --gray: #c4c4c4;
+    --border: #2e2e2e;
 }
 
 body {
     min-height: 100vh;
     background: radial-gradient(circle at top, #202020 0%, #0d0d0d 38%, #050505 100%);
     color: var(--white);
-    font-family: "Inter", Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     display: flex;
     justify-content: center;
 }
@@ -27,40 +27,31 @@ body {
 .container {
     width: 100%;
     max-width: 580px;
-    padding: 52px 22px 32px;
+    padding: 36px 22px 32px;
 }
 
 .header {
     text-align: center;
-    margin-bottom: 34px;
+    margin-bottom: 26px;
 }
 
-.logo-area {
-    display: inline-flex;
-    flex-direction: column;
-    line-height: .8;
-    margin-bottom: 34px;
+.logo {
+    margin-bottom: 22px;
 }
 
-.hard {
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: -2px;
-}
-
-.ecommerce {
-    color: var(--red);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-top: 9px;
+.logo img {
+    display: block;
+    width: 215px;
+    max-width: 72vw;
+    height: auto;
+    margin: 0 auto;
 }
 
 .header h1 {
-    font-size: 29px;
+    font-size: 28px;
     font-weight: 800;
-    letter-spacing: -1px;
-    margin-bottom: 11px;
+    line-height: 1.2;
+    margin-bottom: 10px;
 }
 
 .header p {
@@ -71,178 +62,165 @@ body {
     margin: auto;
 }
 
+.header p strong {
+    color: var(--white);
+}
+
 .links {
     display: flex;
     flex-direction: column;
     gap: 11px;
 }
 
-.link-card {
-    min-height: 76px;
+.card {
+    min-height: 72px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
-    padding: 13px 17px;
+    padding: 14px 18px;
     text-decoration: none;
     color: var(--white);
-    transition: .2s ease;
+    transition: 0.2s;
 }
 
-.link-card:hover {
+.card:hover {
     background: var(--card-hover);
-    border-color: #444;
+    border-color: #4a4a4a;
     transform: translateY(-2px);
+}
+
+.card.primary {
+    min-height: 88px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    border-color: transparent;
+    box-shadow: 0 12px 35px rgba(227, 27, 35, .22);
+}
+
+.card.primary:hover {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    border-color: transparent;
+    box-shadow: 0 15px 40px rgba(227, 27, 35, .32);
+}
+
+.card.primary .info span {
+    color: rgba(255, 255, 255, .88);
+}
+
+.card.primary .icon {
+    background: rgba(255, 255, 255, .16);
+}
+
+.card.primary .arrow {
+    color: var(--white);
+}
+
+.card.highlight {
+    border-color: rgba(227, 27, 35, .55);
+}
+
+.card.highlight .icon {
+    background: rgba(227, 27, 35, .14);
+    color: #ff4d54;
 }
 
 .icon {
     width: 45px;
     height: 45px;
-    border-radius: 10px;
-    background: #202020;
+    background: #222;
+    border-radius: 11px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 21px;
+    justify-content: center;
     flex-shrink: 0;
 }
 
-.link-text {
+.icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.icon.google-g {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.info {
     flex: 1;
     margin-left: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
 }
 
-.link-text strong {
+.info strong {
+    display: block;
     font-size: 15px;
-    font-weight: 700;
+    margin-bottom: 4px;
 }
 
-.link-text span {
+.info span {
     color: var(--gray);
-    font-size: 12px;
+    font-size: 13px;
+    line-height: 1.45;
 }
 
 .arrow {
-    color: #666;
-    font-size: 12px;
+    color: #9a9a9a;
+    font-size: 20px;
 }
 
-.avaliacao {
-    margin-top: 31px;
+.group {
+    margin-top: 28px;
 }
 
-.divisor {
+.divider {
     display: flex;
     align-items: center;
-    gap: 13px;
-    color: #777;
-    font-size: 9px;
+    gap: 12px;
+    color: #9a9a9a;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    margin-bottom: 17px;
+    margin-bottom: 15px;
 }
 
-.divisor::before,
-.divisor::after {
+.divider:before,
+.divider:after {
     content: "";
-    flex: 1;
     height: 1px;
-    background: #272727;
-}
-
-.google-card {
-    min-height: 92px;
-    display: flex;
-    align-items: center;
-    padding: 16px 17px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--red), var(--red-dark));
-    color: var(--white);
-    text-decoration: none;
-    box-shadow: 0 12px 35px rgba(227, 27, 35, .18);
-    transition: .2s ease;
-}
-
-.google-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 40px rgba(227, 27, 35, .28);
-}
-
-.google-icon {
-    width: 47px;
-    height: 47px;
-    border-radius: 50%;
-    background: white;
-    color: #222;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 21px;
-    flex-shrink: 0;
-}
-
-.google-text {
+    background: #2e2e2e;
     flex: 1;
-    margin: 0 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.google-text strong {
-    font-size: 15px;
-}
-
-.google-text span {
-    font-size: 11px;
-    line-height: 1.4;
-    color: rgba(255, 255, 255, .82);
-}
-
-.google-card .arrow {
-    color: white;
 }
 
 footer {
     text-align: center;
-    margin-top: 40px;
-    color: #606060;
+    margin-top: 36px;
+    color: #8a8a8a;
 }
 
-footer span {
+footer strong {
     font-size: 10px;
-    font-weight: 800;
     letter-spacing: 2px;
 }
 
 footer p {
     font-size: 9px;
     margin-top: 6px;
-    letter-spacing: .5px;
 }
 
 @media (max-width: 480px) {
     .container {
-        padding: 38px 17px 28px;
+        padding: 30px 17px 26px;
     }
 
     .header h1 {
-        font-size: 26px;
+        font-size: 25px;
     }
 
-    .header {
-        margin-bottom: 27px;
+    .card {
+        min-height: 70px;
     }
 
-    .link-card {
-        min-height: 72px;
-    }
-
-    .google-card {
-        min-height: 90px;
+    .card.primary {
+        min-height: 86px;
     }
 }
